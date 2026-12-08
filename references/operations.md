@@ -9,7 +9,7 @@ document:
 
 Un droit M3 associe le reçu approuvé, l’opération, la ressource **exacte** et la connexion. Le propriétaire fixe les valeurs de chaque paramètre fourni avec `parameterValues`. Utiliser les exemples de formes et de requêtes dans [recette.json](../tests/recette.json), le contrat OpenAPI et [le manifeste](../kiao-broker.json). Les recettes rejouent des requêtes historiques déclarées avec des données locales. Les champs publics sont la projection commune retenue. Chaque candidat illustre des variantes bornées d’usages historiques. Les filtres, formats et champs supplémentaires demandent une révision et une recette dédiées.
 
-Accorder séparément le projet et chaque ticket. Les JQL de recette sont des filtres complets de projet inscrits dans le droit. Les recherches à jeton refusent une réponse incomplète. Les vues de ticket exposent des champs fixés au contrat. Pour les commentaires, inscrire le corps et l’audience exacts dans le droit.
+Accorder séparément le projet et chaque ticket. Les JQL de recette sont des filtres complets de projet inscrits dans le droit. Les recherches de la première recette refusent une réponse incomplète. Les vues de ticket exposent des champs fixés au contrat. Pour les commentaires, inscrire le corps et l’audience exacts dans le droit.
 
 | Opération | Usage M1 | Méthode |
 | --- | --- | --- |
@@ -47,34 +47,33 @@ Accorder séparément le projet et chaque ticket. Les JQL de recette sont des fi
 | `jira.attachment.list` | `attachment list` | GET |
 | `jira.request.comment.create` | `commentaire de demande Service Management, public ou interne` | POST |
 
-## Usages M1 en attente
+## Opérations du lot A reprises avec R2
 
-| Opération attendue | Dépendance |
-| --- | --- |
-| `jira.issue.assign` | Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation. |
-| `jira.issue.transition` | Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation. |
-| `jira.issue.link` | Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation. |
-| `jira.watcher.add` | Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation. |
-| `jira.sprint.move` | Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation. |
-| `jira.sprint.backlog` | Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation. |
-| `jira.attachment.upload` | M3 émet des corps JSON. Jira demande multipart/form-data et X-Atlassian-Token. |
-| `jira.attachment.download` | M3 exige une réponse JSON et interdit les redirections. Le téléchargement exige un droit sur la pièce et son ticket. |
-| `jira.comment.list` | Les métadonnées du fournisseur exigent un calcul ou un jeton distinct d’un lien HTTPS absolu de M3. |
-| `jira.worklog.list` | Les métadonnées du fournisseur exigent un calcul ou un jeton distinct d’un lien HTTPS absolu de M3. |
-| `jira.issue.changelog` | Les métadonnées du fournisseur exigent un calcul ou un jeton distinct d’un lien HTTPS absolu de M3. |
-| `jira.issue.description` | Le DAF Jira complet exige une projection sûre des nœuds et attributs imbriqués, y compris les liens. |
-| `jira.issue.links` | M3 ne peut vérifier à la fois le ticket entrant et le ticket sortant pour chaque lien. |
-| `jira.filter.list` | Cette collection de site peut mêler des filtres de projets différents. M3 ne calcule pas leur périmètre JQL. |
-| `jira.board.list` | Un filtre de liste peut cibler le projet mais la réponse ne prouve pas le rattachement de chaque board. |
-| `jira.priority.search` | Le périmètre projet est exprimé par des associations de schémas de priorité, qui exigent un contrôle métier. |
+Les écritures relisent les identités accordées et vérifient le projet avant l’envoi. Un acquittement vide signale que Jira a accepté l’écriture. Relire l’état métier après l’appel. Les déplacements de sprint utilisent un lot exact de deux tickets approuvés. Les schémas ADF et les audiences admises sont déclarés dans le contrat. Le téléchargement exige l’empreinte de la pièce et sa présence sur le ticket.
+
+| Opération | Usage M1 | Route |
+| --- | --- | --- |
+| `jira.issue.assign` | `issue assign` | `PUT /rest/api/3/issue/{key}/assignee` |
+| `jira.issue.transition` | `issue transition` | `POST /rest/api/3/issue/{key}/transitions` |
+| `jira.issue.link` | `issue link` | `POST /rest/api/3/issueLink` |
+| `jira.watcher.add` | `api POST /rest/api/3/issue/{issue}/watchers` | `POST /rest/api/3/issue/{key}/watchers` |
+| `jira.sprint.move` | `sprint move` | `POST /rest/agile/1.0/sprint/{sprint}/issue` |
+| `jira.sprint.backlog` | `sprint backlog` | `POST /rest/agile/1.0/backlog/issue` |
+| `jira.attachment.upload` | `attachment upload` | `POST /rest/api/3/issue/{key}/attachments` |
+| `jira.attachment.download` | `attachment download` | `GET /rest/api/3/attachment/content/{attachment}` |
+| `jira.comment.list` | `comment list` | `GET /rest/api/3/issue/{key}/comment` |
+| `jira.worklog.list` | `worklog list` | `GET /rest/api/3/issue/{key}/worklog` |
+| `jira.issue.changelog` | `api GET /rest/api/3/issue/{issue}/changelog` | `GET /rest/api/3/issue/{key}/changelog` |
+| `jira.issue.description` | `issue get --fields description avec --raw (ADF)` | `GET /rest/api/3/issue/{key}` |
+| `jira.issue.links` | `issue get --fields issuelinks` | `GET /rest/api/3/issue/{key}` |
+| `jira.filter.list` | `filter list` | `GET /rest/api/3/filter/search` |
+| `jira.board.list` | `board list` | `GET /rest/agile/1.0/board` |
+| `jira.priority.search` | `api GET /rest/api/3/priority/search` | `GET /rest/api/3/priorityscheme/{scheme}/priorities` |
 
 [API fournisseur](https://developer.atlassian.com/cloud/jira/platform/rest/v3/)
 
-## Vérifier le dépôt
+## Rejouer la recette
 
-Depuis un clone de ce dépôt, exécuter `tests/verify.sh REPERTOIRE_WORKER_M3`.
-Le worker de référence est au commit `4c88a6b734891711633d38757a6f0a1493079eaa`.
-La recette HTTPS rejoue l’ancienne requête déclarée, puis vérifie le client et le vrai courtier sur un socket Unix. Pour exécuter aussi les exemples dans une carte AI Codex et une carte System Script, fournir l’image M3 par digest dans `KIAO_TEST_BROKER_IMAGE`.
-L’inférence Codex utilise un témoin local.
+Lancer `tests/verify.sh REPERTOIRE_WORKER_R2 SKILL_HISTORIQUE` depuis ce dépôt ou son clone. Le worker de référence est au commit `dd0cce7dabc31193c5b4753b81f69431abf61b8c`. Le dossier du skill historique désigne sa révision épinglée dans la fiche A. Les tests rejouent les requêtes via les clients historiques vers des services TLS locaux et passent les nouveaux contrats par le socket R2. Les mutations sont comptées et suivies d’une relecture sur le témoin.
 
-Pour vérifier l’installation indépendante dans Codex et Claude, exécuter `tests/verify-apm.sh "$(pwd)" "$(command -v apm)"` avec APM 0.39.1.
+Définir `KIAO_TEST_BROKER_IMAGE` avec le digest de l’image de recette pour jouer aussi les exemples autorisé et refusé dans Codex et dans un System Script isolés. L’inférence de la carte AI utilise un témoin local. Lancer `tests/verify-apm.sh "$(pwd)" "$(command -v apm)"` avec APM 0.39.1 pour vérifier l’installation indépendante.

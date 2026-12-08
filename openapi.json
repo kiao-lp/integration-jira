@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Courtier jira",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "servers": [
     {
@@ -96,53 +96,8 @@
         "operationId": "jira.issue.edit",
         "summary": "issue edit",
         "responses": {
-          "200": {
-            "description": "Provider response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "properties": {
-                    "key": {
-                      "type": "string",
-                      "maxLength": 16384
-                    },
-                    "fields": {
-                      "type": "object",
-                      "additionalProperties": true,
-                      "properties": {
-                        "summary": {
-                          "type": "string",
-                          "maxLength": 16384
-                        },
-                        "status": {
-                          "type": "object",
-                          "additionalProperties": true,
-                          "properties": {
-                            "name": {
-                              "type": "string",
-                              "maxLength": 16384
-                            }
-                          },
-                          "required": [
-                            "name"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "summary",
-                        "status"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "key",
-                    "fields"
-                  ]
-                }
-              }
-            }
+          "204": {
+            "description": "Acquittement"
           }
         },
         "parameters": [
@@ -155,14 +110,6 @@
               "minLength": 1,
               "maxLength": 240,
               "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
-            }
-          },
-          {
-            "name": "returnIssue",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "const": "true"
             }
           }
         ],
