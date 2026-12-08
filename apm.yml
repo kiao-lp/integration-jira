@@ -1,0 +1,4 @@
+name: courtier-jira
+version: 0.1.0
+description: Exécuter les opérations Jira approuvées sur le socket privé du courtier HTTP KIAO.
+targets: [codex, claude]
