@@ -1,9 +1,9 @@
 ---
-name: courtier-jira
+name: managed-jira
 description: Exécuter les opérations Jira approuvées sur le socket privé du courtier HTTP KIAO.
 ---
 
-# Courtier Jira
+# Jira · accès contrôlé
 
 Utiliser [scripts/appel.sh](scripts/appel.sh) dans une tâche AI isolée ou un System Script muni du profil R2. Le client lit l’enveloppe JSON sur stdin et appelle le socket indiqué par `KIAO_CHANNEL_SOCKET`. Il renvoie la projection JSON du courtier et quitte avec un code non nul si l’appel échoue.
 
